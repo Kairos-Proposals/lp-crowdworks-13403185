@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | 越境ECサイト開発・運用パートナーシップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0A1929;
+    --navy:#12293F;
+    --navy-soft:#1C3A56;
+    --teal:#1C8C7D;
+    --teal-soft:#2FA894;
+    --gold:#E4B44A;
+    --paper:#F2EFE6;
+    --paper-dim:#E6E1D2;
+    --ink:#0A1929;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.mono{
+    font-family:'Space Grotesk','Noto Sans JP',sans-serif;
+    letter-spacing:0.02em;
+  }
+  .mono-tag{
+    font-family:'JetBrains Mono',monospace;
+  }
+  a{color:inherit;text-decoration:none;}
+  .container{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .top-bar{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:50;
+    background:rgba(10,25,41,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(228,180,74,0.25);
+  }
+  .top-bar .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:60px;
+  }
+  .brand{
+    color:var(--paper);
+    font-weight:700;
+    font-size:1.1rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .brand .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 10px var(--gold);
+  }
+  .top-bar nav a{
+    color:var(--paper-dim);
+    font-size:0.82rem;
+    margin-left:22px;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.05em;
+  }
+  .top-bar nav a:hover{color:var(--gold);}
+  .top-bar nav{display:flex;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 78% 18%, rgba(228,180,74,0.18), transparent 45%),
+      repeating-linear-gradient(90deg, rgba(47,168,148,0.10) 0px, rgba(47,168,148,0.10) 1px, transparent 1px, transparent 90px),
+      repeating-radial-gradient(circle at 50% 120%, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 60px),
+      linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-soft) 100%);
+    color:var(--paper);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:120px 0 60px;
+  }
+  .hero .container{
+    display:grid;
+    grid-template-columns:1.3fr 0.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    color:var(--gold);
+    border:1px solid rgba(228,180,74,0.4);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:6px;height:6px;background:var(--gold);border-radius:50%;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 4.6vw, 3.4rem);
+    font-weight:700;
+    line-height:1.35;
+    color:var(--white);
+  }
+  .hero h1 span{
+    color:var(--teal-soft);
+  }
+  .hero p.lead{
+    margin-top:24px;
+    font-size:1.02rem;
+    color:var(--paper-dim);
+    max-width:520px;
+  }
+  .hero .stack-tags{
+    margin-top:34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .stack-tags span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;
+    padding:6px 12px;
+    border:1px solid rgba(242,239,230,0.25);
+    border-radius:6px;
+    color:var(--paper-dim);
+    background:rgba(255,255,255,0.03);
+  }
+
+  /* globe visual */
+  .globe-wrap{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:340px;
+  }
+  .globe{
+    width:280px;height:280px;
+    border-radius:50%;
+    position:relative;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 34px, rgba(47,168,148,0.35) 34px 35px),
+      repeating-linear-gradient(90deg, transparent 0 34px, rgba(228,180,74,0.25) 34px 35px),
+      radial-gradient(circle at 35% 30%, rgba(47,168,148,0.35), transparent 55%),
+      radial-gradient(circle at 65% 70%, rgba(228,180,74,0.20), transparent 55%),
+      var(--navy-soft);
+    box-shadow:
+      inset 12px -12px 40px rgba(0,0,0,0.55),
+      inset -8px 8px 30px rgba(47,168,148,0.15),
+      0 0 60px rgba(28,140,125,0.25);
+    animation:spin 22s linear infinite;
+  }
+  @keyframes spin{
+    from{background-position:0 0,0 0,0 0,0 0,0 0;}
+    to{background-position:280px 0,0 280px,0 0,0 0,0 0;}
+  }
+  .orbit-ring{
+    position:absolute;
+    border:1px dashed rgba(228,180,74,0.35);
+    border-radius:50%;
+  }
+  .orbit-ring.r1{width:330px;height:330px;}
+  .orbit-ring.r2{width:380px;height:150px;top:95px;}
+  .node{
+    position:absolute;
+    width:8px;height:8px;
+    background:var(--gold);
+    border-radius:50%;
+    box-shadow:0 0 8px var(--gold);
+  }
+
+  /* ticker */
+  .ticker{
+    margin-top:60px;
+    border-top:1px solid rgba(242,239,230,0.15);
+    border-bottom:1px solid rgba(242,239,230,0.15);
+    padding:12px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    background:rgba(255,255,255,0.02);
+  }
+  .ticker-track{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.82rem;
+    color:var(--teal-soft);
+    animation:ticker 26s linear infinite;
+  }
+  .ticker-track b{color:var(--gold);font-weight:500;}
+  @keyframes ticker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{
+    padding:100px 0;
+  }
+  .section-head{
+    max-width:680px;
+    margin-bottom:56px;
+  }
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    color:var(--teal);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:14px;
+  }
+  .section-head h2{
+    font-size:clamp(1.6rem,3.2vw,2.3rem);
+    font-weight:600;
+    color:var(--navy-deep);
+    line-height:1.5;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:#4A5568;
+    font-size:0.98rem;
+  }
+
+  /* ---------- UNDERSTANDING SECTION ---------- */
+  .understand{
+    background:var(--white);
+    border-top:1px solid var(--paper-dim);
+    border-bottom:1px solid var(--paper-dim);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .understand-text p{
+    color:#374151;
+    margin-bottom:16px;
+    font-size:0.98rem;
+  }
+  .fact-cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .fact-card{
+    background:var(--navy-deep);
+    color:var(--paper);
+    padding:22px 20px;
+    border-radius:10px;
+    position:relative;
+    overflow:hidden;
+  }
+  .fact-card::after{
+    content:"";
+    position:absolute;
+    right:-20px;top:-20px;
+    width:70px;height:70px;
+    background:radial-gradient(circle, rgba(228,180,74,0.35), transparent 70%);
+  }
+  .fact-card .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.7rem;
+    font-weight:700;
+    color:var(--gold);
+    display:block;
+  }
+  .fact-card .label{
+    font-size:0.78rem;
+    color:var(--paper-dim);
+    margin-top:6px;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.03em;
+  }
+
+  /* route line decoration */
+  .route{
+    margin-top:40px;
+    display:flex;
+    align-items:center;
+    gap:0;
+    flex-wrap:wrap;
+  }
+  .route .port{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;
+    background:var(--paper);
+    border:1px solid var(--teal);
+    color:var(--teal);
+    padding:6px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .route .line{
+    flex:1;
+    min-width:20px;
+    height:1px;
+    background:repeating-linear-gradient(90deg, var(--teal) 0 6px, transparent 6px 12px);
+    margin:0 6px;
+  }
+
+  /* ---------- VALUE CARDS ---------- */
+  .values{
+    background:var(--paper);
+  }
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .value-card{
+    background:var(--white);
+    border:1px solid var(--paper-dim);
+    border-radius:14px;
+    padding:32px 26px;
+    position:relative;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 32px rgba(10,25,41,0.10);
+  }
+  .value-card .idx{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;
+    color:var(--gold);
+    letter-spacing:0.1em;
+  }
+  .value-card h3{
+    margin-top:14px;
+    font-size:1.12rem;
+    font-weight:600;
+    color:var(--navy-deep);
+  }
+  .value-card p{
+    margin-top:12px;
+    font-size:0.9rem;
+    color:#4A5568;
+  }
+  .value-card .chip-row{
+    margin-top:16px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .value-card .chip-row span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    background:var(--paper);
+    color:var(--teal);
+    border:1px solid var(--teal-soft);
+    padding:3px 9px;
+    border-radius:5px;
+  }
+  .value-card.wide{
+    grid-column:span 1;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{
+    background:var(--navy-deep);
+    color:var(--paper);
+    position:relative;
+  }
+  .process::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(90deg, rgba(228,180,74,0.05) 0 1px, transparent 1px 120px);
+    pointer-events:none;
+  }
+  .process .section-head h2{color:var(--white);}
+  .process .section-head p{color:var(--paper-dim);}
+  .process .kicker{color:var(--gold);}
+  .timeline{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    top:22px;left:0;right:0;
+    height:1px;
+    background:rgba(242,239,230,0.2);
+  }
+  .step{
+    position:relative;
+    padding-top:52px;
+  }
+  .step .step-dot{
+    position:absolute;
+    top:12px;left:0;
+    width:22px;height:22px;
+    border-radius:50%;
+    background:var(--navy-deep);
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    color:var(--gold);
+  }
+  .step h3{
+    font-size:1.02rem;
+    font-weight:600;
+    color:var(--white);
+    margin-bottom:8px;
+  }
+  .step p{
+    font-size:0.85rem;
+    color:var(--paper-dim);
+  }
+  .step .when{
+    display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    color:var(--teal-soft);
+    margin-bottom:6px;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(28,140,125,0.15), transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(228,180,74,0.15), transparent 50%),
+      var(--paper);
+    text-align:center;
+  }
+  .closing .container{
+    max-width:720px;
+  }
+  .closing .kicker{
+    justify-content:center;
+    display:block;
+    text-align:center;
+  }
+  .closing h2{
+    font-size:clamp(1.7rem,4vw,2.5rem);
+    font-weight:700;
+    color:var(--navy-deep);
+    line-height:1.5;
+  }
+  .closing p{
+    margin-top:18px;
+    color:#4A5568;
+    font-size:1rem;
+  }
+  .cta-row{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 30px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:0.95rem;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .btn-primary{
+    background:var(--navy-deep);
+    color:var(--white);
+    box-shadow:0 10px 24px rgba(10,25,41,0.25);
+  }
+  .btn-primary:hover{background:var(--teal);}
+  .btn-outline{
+    border:1.5px solid var(--navy-deep);
+    color:var(--navy-deep);
+  }
+  .btn-outline:hover{background:var(--navy-deep);color:var(--white);}
+
+  footer{
+    background:var(--navy-deep);
+    color:var(--paper-dim);
+    text-align:center;
+    padding:36px 0;
+    font-size:0.8rem;
+    font-family:'JetBrains Mono',monospace;
+  }
+  footer .dot{color:var(--gold);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .hero .container{grid-template-columns:1fr;}
+    .globe-wrap{order:-1;height:220px;margin-bottom:10px;}
+    .globe{width:180px;height:180px;}
+    .understand-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:repeat(2,1fr);}
+    .timeline{grid-template-columns:repeat(2,1fr);row-gap:40px;}
+    .timeline::before{display:none;}
+  }
+  @media (max-width:520px){
+    .top-bar nav{display:none;}
+    section{padding:70px 0;}
+    .value-grid{grid-template-columns:1fr;}
+    .timeline{grid-template-columns:1fr;}
+    .fact-cards{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="brand"><span class="dot"></span>Kairos</div>
+    <nav>
+      <a href="#understand">案件理解</a>
+      <a href="#values">提供価値</a>
+      <a href="#process">進め方</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">PROPOSAL FROM KAIROS</span>
+      <h1>国境は、コードで越えられる。<br><span>越境ECの裏側を、共に設計する。</span></h1>
+      <p class="lead">
+        通貨も言語も物流ルートも異なる市場をひとつのプロダクトで結ぶ——
+        それが越境ECの開発です。Kairosは、PHP/Laravelのバックエンドから
+        Next.js/Reactのフロントエンド、AWS上のDevOps基盤まで、
+        この案件が求める全レイヤーを一気通貫で担える体制をご提案します。
+      </p>
+      <div class="stack-tags">
+        <span>PHP</span><span>TypeScript</span><span>Go</span>
+        <span>Laravel</span><span>Next.js</span><span>React</span>
+        <span>AWS</span><span>Terraform</span><span>Datadog</span>
+        <span>GitHub Actions</span>
+      </div>
+    </div>
+    <div class="globe-wrap">
+      <div class="orbit-ring r1"></div>
+      <div class="orbit-ring r2"></div>
+      <div class="globe"></div>
+      <div class="node" style="top:20%;left:70%;"></div>
+      <div class="node" style="top:65%;left:20%;"></div>
+      <div class="node" style="top:80%;left:60%;"></div>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <b>JPY</b> 148.32&nbsp;&nbsp;・&nbsp;&nbsp; <b>USD</b> 1.00&nbsp;&nbsp;・&nbsp;&nbsp; <b>EUR</b> 0.92&nbsp;&nbsp;・&nbsp;&nbsp; <b>GBP</b> 0.78&nbsp;&nbsp;・&nbsp;&nbsp; <b>CNY</b> 7.19&nbsp;&nbsp;・&nbsp;&nbsp; <b>SGD</b> 1.34&nbsp;&nbsp;・&nbsp;&nbsp; SHIPPING ROUTE: TYO → LAX → HAMBURG&nbsp;&nbsp;・&nbsp;&nbsp;
+      <b>JPY</b> 148.32&nbsp;&nbsp;・&nbsp;&nbsp; <b>USD</b> 1.00&nbsp;&nbsp;・&nbsp;&nbsp; <b>EUR</b> 0.92&nbsp;&nbsp;・&nbsp;&nbsp; <b>GBP</b> 0.78&nbsp;&nbsp;・&nbsp;&nbsp; <b>CNY</b> 7.19&nbsp;&nbsp;・&nbsp;&nbsp; <b>SGD</b> 1.34&nbsp;&nbsp;・&nbsp;&nbsp; SHIPPING ROUTE: TYO → LAX → HAMBURG&nbsp;&nbsp;・&nbsp;&nbsp;
+    </div>
+  </div>
+</header>
+
+<section class="understand" id="understand">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Our Understanding</span>
+      <h2>この案件は、単なる「PHP開発案件」ではないと理解しています。</h2>
+      <p>越境ECは、通貨・言語・在庫拠点・配送ネットワーク・決済規制が国ごとに異なる、極めて複雑な地図の上に立つプロダクトです。その複雑さを支えるのは、堅牢なバックエンドと機動力あるフロントエンド、そして止まらない運用基盤です。</p>
+    </div>
+    <div class="understand-grid">
+      <div class="understand-text">
+        <p>募集内容から、貴社が求めているのは「PHP/Laravelで作れる人」ではなく、<strong>Go・TypeScript・React・Next.jsを跨いで全体設計ができ、AWS上でTerraform／GitHub Actions／Datadogによる運用まで見通せる人材</strong>だと理解しています。</p>
+        <p>週5日・月160時間というフル稼働の要件は、単発の実装ではなく「事業のインフラを預かる」覚悟が必要な水準です。Kairosはチームとして、この継続的なコミットメントに応えられる体制を組みます。</p>
+        <p>10月1日という開始時期、フルリモートという働き方、双方合意での契約更新——これらの条件を前提に、初速から成果を出す立ち上がり方を設計しています。</p>
+        <div class="route">
+          <span class="port">要件定義</span><span class="line"></span>
+          <span class="port">実装</span><span class="line"></span>
+          <span class="port">AWS運用</span><span class="line"></span>
+          <span class="port">継続改善</span>
+        </div>
+      </div>
+      <div class="fact-cards">
+        <div class="fact-card">
+          <span class="num">160h</span>
+          <span class="label">MONTHLY COMMITMENT</span>
+        </div>
+        <div class="fact-card">
+          <span class="num">週5</span>
+          <span class="label">FULL-TIME REMOTE</span>
+        </div>
+        <div class="fact-card">
+          <span class="num">10/1</span>
+          <span class="label">START DATE</span>
+        </div>
+        <div class="fact-card">
+          <span class="num">準委任</span>
+          <span class="label">CONTRACT TYPE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values" id="values">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">What Kairos Brings</span>
+      <h2>Kairosが提供できる、5つの価値。</h2>
+      <p>技術の幅と運用の深さ、両方を一つのチームで完結させます。</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="idx">01</span>
+        <h3>フルスタック実装力</h3>
+        <p>PHP/Laravelによる堅牢なバックエンドと、Next.js/Reactによる高速なフロントエンドを、同じチームの中で一貫して設計・実装します。</p>
+        <div class="chip-row"><span>PHP</span><span>Laravel</span><span>Next.js</span><span>React</span></div>
+      </div>
+      <div class="value-card">
+        <span class="idx">02</span>
+        <h3>Goによる高速処理基盤</h3>
+        <p>大量トランザクションや為替・在庫連携など、パフォーマンスが問われる領域はGoでマイクロサービス化し、全体のスループットを支えます。</p>
+        <div class="chip-row"><span>Go</span><span>TypeScript</span></div>
+      </div>
+      <div class="value-card">
+        <span class="idx">03</span>
+        <h3>AWS上のDevOps体制</h3>
+        <p>Terraformによるインフラのコード化、GitHub Actionsでの自動デプロイ、Datadogによる可観測性まで、運用が止まらない仕組みを構築します。</p>
+        <div class="chip-row"><span>AWS</span><span>Terraform</span><span>GitHub Actions</span><span>Datadog</span></div>
+      </div>
+      <div class="value-card">
+        <span class="idx">04</span>
+        <h3>越境EC特有の要件対応</h3>
+        <p>多通貨決済、多言語UI、地域別の在庫・配送ロジックなど、国内ECにはない複雑性を前提とした設計・実装の経験を活かします。</p>
+        <div class="chip-row"><span>多通貨</span><span>多言語</span><span>物流連携</span></div>
+      </div>
+      <div class="value-card">
+        <span class="idx">05</span>
+        <h3>継続稼働に耐えるチーム体制</h3>
+        <p>週5日・月160時間のフル稼働を前提に、単独依存ではなくチームで知見を共有し、休止リスクを最小化した継続運用を実現します。</p>
+        <div class="chip-row"><span>フルリモート</span><span>チーム体制</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">How We Start</span>
+      <h2>10月1日の稼働開始に向けた、進め方のイメージ。</h2>
+      <p>大きな設計変更を挟まず、最短距離で本稼働へ着地させます。</p>
+    </div>
+    <div class="timeline">
+      <div class="step">
+        <div class="step-dot">01</div>
+        <span class="when">STEP 1・稼働前</span>
+        <h3>ヒアリング・要件確認</h3>
+        <p>既存アーキテクチャ、優先度の高い機能、越境特有の制約（通貨・言語・法域）をすり合わせます。</p>
+      </div>
+      <div class="step">
+        <div class="step-dot">02</div>
+        <span class="when">STEP 2・稼働前</span>
+        <h3>環境・体制構築</h3>
+        <p>AWS環境へのアクセス確認、Terraform/CI設計、担当領域とコミュニケーションフローを確定します。</p>
+      </div>
+      <div class="step">
+        <div class="step-dot">03</div>
+        <span class="when">STEP 3・10/1〜</span>
+        <h3>本稼働・実装開始</h3>
+        <p>週5日フルタイムでバックエンド／フロントエンド／インフラを並行して着手し、初速で成果を可視化します。</p>
+      </div>
+      <div class="step">
+        <div class="step-dot">04</div>
+        <span class="when">STEP 4・継続</span>
+        <h3>運用・改善サイクル</h3>
+        <p>Datadogによる監視をもとに改善を継続。双方合意のもと、月次で稼働内容を見直しながら契約を更新します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="contact">
+  <div class="container">
+    <span class="kicker">Next Action</span>
+    <h2>まずは、越境ECの現状を<br>お聞かせください。</h2>
+    <p>技術スタックや稼働条件だけでなく、貴社が今どこに一番の複雑さを感じているか——
+      そこからお話しできればと思います。Kairosより、担当者よりご連絡させていただきます。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:contact@kairos-team.example">Kairosに相談する</a>
+      <a class="btn btn-outline" href="https://tech.crowdworks.jp/job_offers/95701" target="_blank" rel="noopener">案件ページを見る</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Kairos <span class="dot">・</span> Web制作・システム開発チーム <span class="dot">・</span> 越境EC開発提案 2024
+  </div>
+</footer>
+
+</body>
+</html>
